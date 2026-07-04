@@ -1,59 +1,78 @@
-# EssPortal
+# ESS Portal — Employee Self Service
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+A full-stack Employee Self Service portal built with Angular 21 and Angular Material, featuring JWT authentication, route guards, lazy loading, and an AI-powered HR Policy chatbot.
 
-## Development server
+## 🚀 Live Demo
+> Coming soon — GitHub Pages deployment
 
-To start a local development server, run:
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | Angular 21, Angular Material |
+| Auth | JWT, HTTP Interceptors |
+| Mock API | json-server |
+| AI Chatbot | RAG architecture (mock — .NET RAG backend coming soon) |
+| Styling | SCSS, Angular Material Theme |
+
+## ✨ Features
+
+- **Login Page** — Reactive Forms with validation, show/hide password
+- **Route Guards** — Protected routes using CanActivate, redirects unauthenticated users
+- **Dashboard** — Employee profile, leave balance, attendance stats, recent leaves
+- **Leave Module** — Apply for leave, view history, cancel pending requests
+- **Payslip Viewer** — Month-wise salary breakdown with deductions
+- **Attendance Tracker** — Daily attendance table with Present/Absent/Late status
+- **HR Policy Chatbot** — AI-powered assistant for HR policy queries (RAG architecture)
+- **Lazy Loading** — Each route loads its chunk on demand for better performance
+- **HTTP Interceptor** — Automatically attaches Bearer token to all API requests
+
+## 📁 Project Structure
+
+## 🏃 Running Locally
+
+**Prerequisites:** Node.js 20+, Angular CLI 21
 
 ```bash
+# Clone the repo
+git clone https://github.com/VishalSP0313/ess-portal.git
+cd ess-portal
+
+# Install dependencies
+npm install
+
+# Start mock API (Terminal 1)
+json-server src/db.json --port 3001
+
+# Start Angular app (Terminal 2)
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200` and login with any email and password (6+ characters).
 
-## Code scaffolding
+## 🔮 Coming Soon (Days 11-12)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Real AI integration using RAG architecture
+- ASP.NET Core Web API backend
+- PostgreSQL + pgvector for semantic search
+- OpenAI / Claude API for natural language responses
 
-```bash
-ng generate component component-name
-```
+## 🎯 Angular Concepts Covered
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Standalone components
+- Reactive Forms + Validators
+- Routing + Lazy Loading
+- HTTP Client + Interceptors
+- Route Guards (CanActivate)
+- Services + Dependency Injection
+- RxJS Observables
+- Angular Material components
+- Change Detection
+- Component lifecycle hooks (ngOnInit, ngAfterViewChecked)
 
-```bash
-ng generate --help
-```
+## 👨‍💻 Author
 
-## Building
+**Vishal Prakash**
+Full Stack Developer — .NET | Angular | PostgreSQL
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+[![GitHub](https://img.shields.io/badge/GitHub-VishalSP0313-black?logo=github)](https://github.com/VishalSP0313)
