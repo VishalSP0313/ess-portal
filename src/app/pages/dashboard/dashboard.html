@@ -1,0 +1,71 @@
+<div *ngIf="isLoading" class="loading">
+  Loading...
+</div>
+
+<div *ngIf="!isLoading && employee">
+
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <mat-icon class="avatar-icon">account_circle</mat-icon>
+    <div>
+      <h2>Welcome, {{ employee.name }}!</h2>
+      <p>{{ employee.designation }} | {{ employee.department }} Department</p>
+      <p>Employee ID: {{ employee.id }}</p>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon class="stat-icon green">event_available</mat-icon>
+        <div class="stat-info">
+          <h3>{{ employee.leaveBalance }}</h3>
+          <p>Leaves Remaining</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon class="stat-icon blue">check_circle</mat-icon>
+        <div class="stat-info">
+          <h3>{{ employee.attendance }}</h3>
+          <p>Days Present This Month</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon class="stat-icon orange">assignment</mat-icon>
+        <div class="stat-info">
+          <h3>{{ leaves.length }}</h3>
+          <p>Total Leave Requests</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Recent Leaves -->
+  <mat-card class="leaves-card">
+    <mat-card-header>
+      <mat-card-title>Recent Leave Requests</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngFor="let leave of leaves" class="leave-item">
+        <div class="leave-info">
+          <strong>{{ leave.type }}</strong>
+          <span>{{ leave.from }} to {{ leave.to }} ({{ leave.days }} days)</span>
+          <span>{{ leave.reason }}</span>
+        </div>
+        <span class="status-badge" 
+          [class.approved]="leave.status === 'Approved'"
+          [class.pending]="leave.status === 'Pending'">
+          {{ leave.status }}
+        </span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+</div>

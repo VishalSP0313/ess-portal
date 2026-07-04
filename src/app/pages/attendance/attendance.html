@@ -1,0 +1,67 @@
+<h2 style="margin-bottom: 1.5rem; font-weight: 500;">Attendance</h2>
+
+<div class="stats-row">
+  <mat-card class="stat-card">
+    <mat-card-content>
+      <mat-icon class="green">check_circle</mat-icon>
+      <div>
+        <h3>{{ stats.present }}</h3>
+        <p>Present</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+  <mat-card class="stat-card">
+    <mat-card-content>
+      <mat-icon class="red">cancel</mat-icon>
+      <div>
+        <h3>{{ stats.absent }}</h3>
+        <p>Absent</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+  <mat-card class="stat-card">
+    <mat-card-content>
+      <mat-icon class="orange">schedule</mat-icon>
+      <div>
+        <h3>{{ stats.late }}</h3>
+        <p>Late</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<mat-card class="table-card">
+  <mat-card-content>
+    <table mat-table [dataSource]="attendanceData" class="full-width">
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef>Date</th>
+        <td mat-cell *matCellDef="let row">{{ row.date }}</td>
+      </ng-container>
+      <ng-container matColumnDef="day">
+        <th mat-header-cell *matHeaderCellDef>Day</th>
+        <td mat-cell *matCellDef="let row">{{ row.day }}</td>
+      </ng-container>
+      <ng-container matColumnDef="checkIn">
+        <th mat-header-cell *matHeaderCellDef>Check In</th>
+        <td mat-cell *matCellDef="let row">{{ row.checkIn }}</td>
+      </ng-container>
+      <ng-container matColumnDef="checkOut">
+        <th mat-header-cell *matHeaderCellDef>Check Out</th>
+        <td mat-cell *matCellDef="let row">{{ row.checkOut }}</td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let row">
+          <span class="status-badge"
+            [class.present]="row.status === 'Present'"
+            [class.absent]="row.status === 'Absent'"
+            [class.late]="row.status === 'Late'">
+            {{ row.status }}
+          </span>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </mat-card-content>
+</mat-card>

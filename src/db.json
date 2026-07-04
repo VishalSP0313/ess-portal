@@ -1,0 +1,53 @@
+{
+  "employee": {
+    "id": "EMP001",
+    "name": "Vishal Prakash",
+    "department": "IT",
+    "designation": "Full Stack Developer",
+    "email": "vishalprakashkumar13@gmail.com",
+    "joinDate": "2023-01-15",
+    "leaveBalance": 12,
+    "attendance": 22
+  },
+  "leaves": [
+    {
+      "id": "1",
+      "type": "Sick Leave",
+      "from": "2024-03-01",
+      "to": "2024-03-02",
+      "days": 2,
+      "status": "Approved",
+      "reason": "Fever"
+    },
+    {
+      "id": "3",
+      "type": "Annual Leave",
+      "from": "2024-05-20",
+      "to": "2024-05-25",
+      "days": 5,
+      "status": "Approved",
+      "reason": "Family vacation"
+    }
+  ],
+  "payslips": [
+    {
+      "id": "1",
+      "month": "March 2024",
+      "basic": 45000,
+      "hra": 18000,
+      "pf": 5400,
+      "tax": 3200,
+      "netSalary": 54400
+    },
+    {
+      "id": "2",
+      "month": "April 2024",
+      "basic": 45000,
+      "hra": 18000,
+      "pf": 5400,
+      "tax": 3200,
+      "netSalary": 54400
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

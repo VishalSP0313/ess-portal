@@ -1,0 +1,67 @@
+.leave-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-card, .history-card {
+  height: fit-content;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.date-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0;
+}
+
+.half-width {
+  flex: 1;
+  margin-bottom: 1rem;
+}
+
+.leave-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 0.5px solid #eee;
+
+  &:last-child { border-bottom: none; }
+}
+
+.leave-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  strong { font-size: 14px; }
+  span { font-size: 12px; color: #666; }
+  .reason { font-style: italic; }
+}
+
+.leave-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+
+  &.approved { background: #e8f5e9; color: #2e7d32; }
+  &.pending { background: #fff3e0; color: #e65100; }
+}
+
+.no-leaves {
+  text-align: center;
+  color: #999;
+  padding: 2rem;
+}

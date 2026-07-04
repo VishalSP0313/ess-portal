@@ -1,0 +1,32 @@
+.loading { text-align: center; padding: 2rem; color: #666; }
+
+.payslip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.payslip-card {
+  .payslip-icon { color: #1976d2; margin-right: 8px; }
+}
+
+.salary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 0.5px solid #eee;
+  font-size: 14px;
+
+  &:last-child { border-bottom: none; }
+}
+
+.deduction { color: #e53935; }
+
+.net {
+  font-weight: 600;
+  font-size: 16px;
+  color: #1976d2;
+  margin-top: 4px;
+}
+
+.amount { font-weight: 500; }

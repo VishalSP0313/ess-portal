@@ -1,0 +1,96 @@
+<div class="leave-container">
+
+  <!-- Apply Leave Form -->
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-card-title>Apply for Leave</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="leaveForm" (ngSubmit)="onSubmit()">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Leave Type</mat-label>
+          <mat-select formControlName="type">
+            <mat-option *ngFor="let type of leaveTypes" [value]="type">
+              {{ type }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="leaveForm.get('type')?.hasError('required')">
+            Please select a leave type
+          </mat-error>
+        </mat-form-field>
+
+        <div class="date-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>From Date</mat-label>
+            <input matInput type="date" formControlName="from">
+            <mat-error *ngIf="leaveForm.get('from')?.hasError('required')">
+              From date is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>To Date</mat-label>
+            <input matInput type="date" formControlName="to">
+            <mat-error *ngIf="leaveForm.get('to')?.hasError('required')">
+              To date is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Reason</mat-label>
+          <textarea matInput formControlName="reason" rows="3"
+            placeholder="Please provide a reason (min 10 characters)">
+          </textarea>
+          <mat-error *ngIf="leaveForm.get('reason')?.hasError('required')">
+            Reason is required
+          </mat-error>
+          <mat-error *ngIf="leaveForm.get('reason')?.hasError('minlength')">
+            Reason must be at least 10 characters
+          </mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit"
+          [disabled]="leaveForm.invalid || isSubmitting">
+          {{ isSubmitting ? 'Submitting...' : 'Submit Leave Request' }}
+        </button>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Leave History -->
+  <mat-card class="history-card">
+    <mat-card-header>
+      <mat-card-title>Your Leave History</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngIf="leaves.length === 0" class="no-leaves">
+        No leave requests found.
+      </div>
+      <div *ngFor="let leave of leaves" class="leave-item">
+        <div class="leave-details">
+          <strong>{{ leave.type }}</strong>
+          <span>{{ leave.from }} to {{ leave.to }} ({{ leave.days }} days)</span>
+          <span class="reason">{{ leave.reason }}</span>
+        </div>
+        <div class="leave-actions">
+          <span class="status-badge"
+            [class.approved]="leave.status === 'Approved'"
+            [class.pending]="leave.status === 'Pending'">
+            {{ leave.status }}
+          </span>
+          <button mat-icon-button color="warn"
+            *ngIf="leave.status === 'Pending'"
+            (click)="deleteLeave(leave.id)"
+            title="Cancel leave">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+</div>

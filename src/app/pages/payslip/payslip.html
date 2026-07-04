@@ -1,0 +1,32 @@
+<div *ngIf="isLoading" class="loading">Loading payslips...</div>
+
+<div *ngIf="!isLoading">
+  <h2 style="margin-bottom: 1.5rem; font-weight: 500;">My Payslips</h2>
+
+  <div class="payslip-grid">
+    <mat-card *ngFor="let slip of payslips" class="payslip-card">
+      <mat-card-header>
+        <mat-icon class="payslip-icon">receipt_long</mat-icon>
+        <mat-card-title>{{ slip.month }}</mat-card-title>
+        <mat-card-subtitle>Net Salary: ₹{{ slip.netSalary | number }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="salary-row">
+          <span>Basic</span><span class="amount">₹{{ slip.basic | number }}</span>
+        </div>
+        <div class="salary-row">
+          <span>HRA</span><span class="amount">₹{{ slip.hra | number }}</span>
+        </div>
+        <div class="salary-row deduction">
+          <span>PF Deduction</span><span class="amount">- ₹{{ slip.pf | number }}</span>
+        </div>
+        <div class="salary-row deduction">
+          <span>Tax</span><span class="amount">- ₹{{ slip.tax | number }}</span>
+        </div>
+        <div class="salary-row net">
+          <span>Net Salary</span><span class="amount">₹{{ slip.netSalary | number }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
