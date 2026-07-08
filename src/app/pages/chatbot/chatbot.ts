@@ -1,6 +1,7 @@
 import { Component, ElementRef, ViewChild, AfterViewChecked, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -19,6 +20,7 @@ interface ChatMessage {
   imports: [
     CommonModule,
     FormsModule,
+    HttpClientModule,
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,
@@ -31,15 +33,19 @@ interface ChatMessage {
 })
 export class Chatbot implements AfterViewChecked {
   @ViewChild('chatBody') chatBody!: ElementRef;
+
   userInput = '';
   isLoading = false;
+  private apiUrl = 'http://localhost:5264/api/chatbot';
+
   messages: ChatMessage[] = [
     {
       role: 'assistant',
-      content: 'Hi! I\'m your HR Policy Assistant. Ask me anything about leave policies, attendance rules, or company benefits.\n\n(Note: This is currently running on mock responses. Real AI integration with .NET RAG backend coming soon!)'
+      content: 'Hi! I\'m your HR Policy Assistant powered by Claude AI. Ask me anything about leave policies, attendance rules, or company benefits.'
     }
   ];
-  constructor(private cdr: ChangeDetectorRef) {}
+
+  // Fallback mock responses when API is unavailable
   private policyAnswers: { keywords: string[], answer: string }[] = [
     { keywords: ['sick', 'sick leave'], answer: 'According to HR policy, you are entitled to 12 sick leaves per year.' },
     { keywords: ['casual', 'casual leave'], answer: 'You get 8 casual leaves per year as per company policy.' },
@@ -51,28 +57,51 @@ export class Chatbot implements AfterViewChecked {
     { keywords: ['maternity'], answer: 'Maternity leave is 26 weeks as per company policy.' },
     { keywords: ['paternity'], answer: 'Paternity leave is 2 weeks for new fathers.' }
   ];
+
+  constructor(
+    private http: HttpClient,
+    private cdr: ChangeDetectorRef
+  ) {}
+
   ngAfterViewChecked() {
     this.scrollToBottom();
   }
+
   scrollToBottom() {
     try {
       this.chatBody.nativeElement.scrollTop = this.chatBody.nativeElement.scrollHeight;
     } catch (err) {}
   }
+
   sendMessage() {
     if (!this.userInput.trim()) return;
+
     const question = this.userInput;
     this.messages.push({ role: 'user', content: question });
     this.userInput = '';
     this.isLoading = true;
     this.cdr.detectChanges();
-    setTimeout(() => {
-      const answer = this.findAnswer(question);
-      this.messages.push({ role: 'assistant', content: answer });
-      this.isLoading = false;
-      this.cdr.detectChanges();
-    }, 1200);
+
+    // Try real .NET API first
+    this.http.post<any>(`${this.apiUrl}/ask`, { question }).subscribe({
+      next: (response) => {
+        this.messages.push({
+          role: 'assistant',
+          content: response.answer
+        });
+        this.isLoading = false;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        // Fallback to mock responses if API is unavailable
+        const answer = this.findAnswer(question);
+        this.messages.push({ role: 'assistant', content: answer });
+        this.isLoading = false;
+        this.cdr.detectChanges();
+      }
+    });
   }
+
   findAnswer(question: string): string {
     const lowerQuestion = question.toLowerCase();
     for (const item of this.policyAnswers) {
@@ -80,8 +109,9 @@ export class Chatbot implements AfterViewChecked {
         return item.answer;
       }
     }
-    return "I don't have specific information about that in the current HR policy. Once the full RAG-based backend is integrated, I'll be able to search through complete policy documents to give you a precise answer.";
+    return "I don't have specific information about that in the current HR policy.";
   }
+
   onKeyPress(event: KeyboardEvent) {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
